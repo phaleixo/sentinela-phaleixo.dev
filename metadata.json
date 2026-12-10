@@ -1,0 +1,16 @@
+{
+  "name": "Sentinela",
+  "description": "Easy firewall control: switch between zones, create custom profiles, and monitor active connections.",
+  "uuid": "sentinela@phaleixo.dev",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "version": 2,
+  "url": "https://github.com/phaleixo/sentinela-phaleixo.dev",
+  "settings-schema": "org.gnome.shell.extensions.sentinela",
+  "screenshot": [
+    "screenshots/popup-grid.png",
+    "screenshots/preferences.png"
+  ]
+}

@@ -1,0 +1,29 @@
+.fw-icon-safe {
+    color: #2ec27e;
+}
+
+.fw-icon-public {
+    color: #f5c211;
+}
+
+.fw-icon-off {
+    color: #e01b24;
+}
+
+.fw-icon-unknown {
+    color: #9a9996;
+}
+
+.fw-icon-monitor {
+    color: #3584e4;
+}
+
+.panel-button .fw-icon-safe,
+.panel-button .fw-icon-public,
+.panel-button .fw-icon-off,
+.panel-button .fw-icon-unknown {
+    padding-left: 2px;
+    padding-right: 2px;
+    margin-left: 0;
+    margin-right: 0;
+}

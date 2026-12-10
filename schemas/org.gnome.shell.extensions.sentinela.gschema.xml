@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.sentinela"
+          path="/org/gnome/shell/extensions/sentinela/">
+    <key name="poll-interval" type="i">
+      <default>15</default>
+      <range min="5" max="300"/>
+      <summary>Poll interval</summary>
+      <description>How often to poll the firewall state, in seconds.</description>
+    </key>
+    <key name="preferred-backend" type="s">
+      <default>'auto'</default>
+      <choices>
+        <choice value="auto"/>
+        <choice value="firewalld"/>
+        <choice value="ufw"/>
+      </choices>
+      <summary>Preferred firewall backend</summary>
+      <description>Force a specific firewall backend or auto-detect.</description>
+    </key>
+  </schema>
+</schemalist>
