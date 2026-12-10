@@ -1,4 +1,7 @@
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+
+Gio._promisify(Gio.File.prototype, 'load_contents_async', 'load_contents_finish');
 
 export const ZONE_NAME_RE = /^[a-z0-9_-]{1,32}$/;
 
@@ -14,24 +17,28 @@ function getConfigFilePath() {
     return GLib.build_filenamev([getConfigDirPath(), 'zones.json']);
 }
 
-export function loadCustomZones() {
+export async function loadCustomZones() {
     GLib.mkdir_with_parents(getConfigDirPath(), 0o755);
 
+    const file = Gio.File.new_for_path(getConfigFilePath());
+
     try {
-        const [, bytes] = GLib.file_get_contents(getConfigFilePath());
+        const [bytes] = await file.load_contents_async(null);
         const data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
         return data && typeof data === 'object' ? data : {};
     } catch (error) {
-        logError(error, 'Sentinela: failed to read zones.json');
+        const notFound = error.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) ?? false;
+        if (!notFound)
+            logError(error, 'Sentinela: failed to read zones.json');
         return {};
     }
 }
 
-export function saveCustomZone(zoneName, colorHex, services) {
+export async function saveCustomZone(zoneName, colorHex, services) {
     if (!isValidZoneName(zoneName))
         return false;
 
-    const zones = loadCustomZones();
+    const zones = await loadCustomZones();
     zones[zoneName] = {
         color: colorHex,
         services,
@@ -47,11 +54,11 @@ export function saveCustomZone(zoneName, colorHex, services) {
     }
 }
 
-export function deleteCustomZone(zoneName) {
+export async function deleteCustomZone(zoneName) {
     if (!isValidZoneName(zoneName))
         return;
 
-    const zones = loadCustomZones();
+    const zones = await loadCustomZones();
     if (!(zoneName in zones))
         return;
 

@@ -6,11 +6,7 @@
     "50",
     "51"
   ],
-  "version": 2,
+  "version": 2.1,
   "url": "https://github.com/phaleixo/sentinela-phaleixo.dev",
-  "settings-schema": "org.gnome.shell.extensions.sentinela",
-  "screenshot": [
-    "screenshots/popup-grid.png",
-    "screenshots/preferences.png"
-  ]
+  "settings-schema": "org.gnome.shell.extensions.sentinela"
 }

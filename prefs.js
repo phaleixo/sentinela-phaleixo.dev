@@ -94,13 +94,13 @@ function createUfwProfile(profileName, ports, onDone, onError) {
     });
 }
 
-function deleteZone(zoneName, backend, callback) {
+async function deleteZone(zoneName, backend, callback) {
     if (!isValidZoneName(zoneName)) {
         callback();
         return;
     }
 
-    deleteCustomZone(zoneName);
+    await deleteCustomZone(zoneName);
 
     let cmd = '';
     if (backend === 'firewalld')
@@ -387,8 +387,8 @@ function openCreateZoneDialog(parentWindow, settings, onCreated) {
         createBtn.sensitive = false;
         createBtn.label = 'Creating...';
 
-        const onDone = () => {
-            saveCustomZone(name, selectedColor.hex, summary);
+        const onDone = async () => {
+            await saveCustomZone(name, selectedColor.hex, summary);
             dialog.close();
             if (onCreated)
                 onCreated(name);
@@ -487,7 +487,7 @@ export default class SentinelaPreferences extends ExtensionPreferences {
 
         let zoneRows = [];
 
-        const refreshZonesList = () => {
+        const refreshZonesList = async () => {
             for (const row of zoneRows)
                 zonesListGroup.remove(row);
             zoneRows = [];
@@ -509,7 +509,7 @@ export default class SentinelaPreferences extends ExtensionPreferences {
             addStaticRow('Firewall Disabled', 'Firewall is off. No traffic is restricted.',
                 'security-low-symbolic', '#e01b24');
 
-            const customZones = loadCustomZones();
+            const customZones = await loadCustomZones();
             for (const [name, data] of Object.entries(customZones)) {
                 if (!isValidZoneName(name))
                     continue;
@@ -582,4 +582,3 @@ export default class SentinelaPreferences extends ExtensionPreferences {
         createGroup.add(addRow);
     }
 }
-

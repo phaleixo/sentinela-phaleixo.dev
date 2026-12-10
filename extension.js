@@ -80,17 +80,21 @@ class FirewallIndicator extends PanelMenu.Button {
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         this._menuOpenId = this.menu.connect('open-state-changed', (_menu, open) => {
-            if (open) {
-                this._reloadCustomZones();
-                this._updateState();
-            }
+            if (open)
+                this._reloadCustomZones().then(() => {
+                    if (this._icon)
+                        this._updateState();
+                });
         });
 
         this._setupFileMonitor();
         this._setupPollTimer();
         this._connectSettingsChanges();
-        this._reloadCustomZones();
-        this._updateState();
+
+        this._reloadCustomZones().then(() => {
+            if (this._icon)
+                this._updateState();
+        });
     }
 
     _setupPollTimer() {
@@ -136,7 +140,7 @@ class FirewallIndicator extends PanelMenu.Button {
         }
     }
 
-    _reloadCustomZones() {
+    async _reloadCustomZones() {
         if (!this._dynamicItems)
             return;
 
@@ -144,7 +148,10 @@ class FirewallIndicator extends PanelMenu.Button {
             item.destroy();
         this._dynamicItems = [];
 
-        this._zonesCache = loadCustomZones();
+        this._zonesCache = await loadCustomZones();
+
+        if (!this._dynamicItems)
+            return;
 
         for (const name of Object.keys(this._zonesCache)) {
             if (!isValidZoneName(name))
@@ -448,7 +455,7 @@ export default class SentinelaExtension extends Extension {
             if (file.query_exists(null))
                 file.delete(null);
         } catch (_error) {
-            
+
         }
     }
 }
